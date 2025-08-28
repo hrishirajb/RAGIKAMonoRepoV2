@@ -1,0 +1,18 @@
+{
+  "name": "ragika_final",
+  "private": true,
+  "workspaces": [
+    "services/api",
+    "apps/web",
+    "packages/shared"
+  ],
+  "scripts": {
+    "dev": "concurrently -k \"npm run dev --workspace services/api\" \"npm run dev --workspace apps/web\"",
+    "build": "npm run build --workspace apps/web",
+    "start": "npm run start --workspace services/api",
+    "test": "npm run test --workspace services/api"
+  },
+  "devDependencies": {
+    "concurrently": "^7.6.0"
+  }
+}

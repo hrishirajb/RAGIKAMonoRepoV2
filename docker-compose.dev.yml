@@ -1,0 +1,25 @@
+version: "3.8"
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.7.3
+    ports:
+      - "6333:6333"
+    volumes:
+      - qdrant_data:/qdrant/storage
+
+  embeddings:
+    image: ghcr.io/huggingface/text-embeddings-inference:cpu-1.0
+    environment:
+      - MODEL_NAME=bge-m3
+    ports:
+      - "8080:80"
+
+  reranker:
+    image: ghcr.io/huggingface/bert-score-v2:cpu-1.0
+    environment:
+      - MODEL_NAME=bge-reranker-v2-m3
+    ports:
+      - "8081:80"
+
+volumes:
+  qdrant_data:
